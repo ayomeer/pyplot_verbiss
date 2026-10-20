@@ -1,0 +1,24 @@
+{
+    "name": "pyplot_container",
+    "remoteUser": "user",
+    "updateRemoteUserUID": false,
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "pyplot",
+    "workspaceFolder": "/project",
+    "customizations": {
+    "vscode": {
+      "settings": {
+        "remote.autoForwardPorts": true
+    },
+    "extensions": [
+        "mechatroner.rainbow-csv",
+        "yzhang.markdown-all-in-one",
+        "shd101wyy.markdown-preview-enhanced",
+        "charliermarsh.ruff",
+        "FanaticPythoner.better-todo-tree",
+        "ms-python.python"
+    ]
+    }
+  },
+    "shutdownAction": "stopCompose"
+}

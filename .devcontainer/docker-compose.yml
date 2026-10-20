@@ -1,0 +1,16 @@
+services:
+  pyplot: 
+    image: pyplot_image:latest
+    container_name: pyplot_container
+    network_mode: devnet  
+    
+    volumes:
+      - ..:/project
+      - ~/.ssh:/home/user/.ssh # forward ssh keys (linux-specific)  
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    environment:
+      - DISPLAY=$DISPLAY
+      - MPLBACKEND=TkAgg
+      
+    tty: true
