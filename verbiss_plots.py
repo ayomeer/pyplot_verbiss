@@ -28,14 +28,15 @@ def bar_plot(
     """
 
     category_names = ['vernichtend', 'stark', 'mittelstark', 'schwach', 'nicht beurteilt']
+    
+    # handle 1d dataframe being passed to function
     if dataframe.ndim == 1:
         dataframe = dataframe.to_frame().T
+    
     dataframe = dataframe[[30, 20, 10, 90, 0]] # reorder dataframe for plot
 
     labels = dataframe.index
-    data = np.atleast_2d(dataframe.to_numpy())
 
-    data_cum = data.cumsum(axis=1)
     category_colors = {
         'vernichtend': '#C0392B',
         'stark': '#E67E22',
@@ -44,6 +45,24 @@ def bar_plot(
         'nicht beurteilt': '#808080',
     }
 
+    data = np.atleast_2d(dataframe.to_numpy())
+
+    # round data
+    data = data.round(2)  
+    row_sums = data.sum(axis=1)
+
+    # make sure percentages sum up to 1 again after rounding
+    column_index_mittelstark = 2 # column to shove remainder into
+    for row_idx in np.arange(data.shape[0]):
+        if row_sums[row_idx] == 0.99:
+            data[row_idx, column_index_mittelstark] += 0.01
+
+        elif row_sums[row_idx] == 1.01:
+                    data[row_idx, column_index_mittelstark] -= 0.01
+                
+    data_cum = data.cumsum(axis=1)
+
+    # prepare plot
     fig, ax = plt.subplots(figsize=figsize)
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
@@ -70,8 +89,9 @@ def bar_plot(
 
     return fig, ax
 
-# -- Reading and Preparing Data -------------------------------------------------------
+# -- Main Script ------------------------------------------------------------------------
 
+# -- Reading and Preparing Data --
 gpd_verbiss = gpd.read_file(path_gpkg)
 
 # List aggregated areas for each 'verbiss'-category (horizontal axis 1) 
@@ -91,8 +111,7 @@ pivot_verbiss_normalized = pivot_verbiss.div(total_area_per_wlr, axis=0)
 print("Pivot Table:")
 print(pivot_verbiss_normalized)
 
-# -- Plotting --------------------------------------------------------------------------
-
+# -- Plotting --
 # Plot Summary plot
 fig, ax = bar_plot(pivot_verbiss_normalized, figsize=(9.2, 5))
 save_path = Path(__file__).parent / 'plots' / 'verbiss_summary.png'
@@ -111,7 +130,7 @@ for index in pivot_verbiss_normalized.index:
         bar_height=0.4
     )
     ax.margins(y=0.2)
-    
+
     save_path = Path(__file__).parent / 'plots' / f"verbiss_{index}.png"
     fig.savefig(save_path, bbox_inches='tight')
     plt.close(fig)
