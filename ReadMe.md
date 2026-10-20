@@ -2,10 +2,10 @@
 
 ## Vorgehen
 
-1) Daten in QGIS Vorbereiten (siehe `data/data_preparation`).
+1) Daten in QGIS Vorbereiten (siehe [data/data_preparation](data/data_preparation)).
     Process model `Verbiss_Statistik_auf_Verbissflaechen.model3` liefert Datensatz, welcher als Input für nachfolgende Verarbeitung in Python dient. 
 
-1) Verarbeitung und Plotting in Python
+2) Verarbeitung und Plotting in Python
 
 
 
