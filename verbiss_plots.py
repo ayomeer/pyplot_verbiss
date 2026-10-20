@@ -9,10 +9,6 @@ from matplotlib.colors import to_rgb
 # Geopackage import path
 path_gpkg = Path('/project/data/python_input/Verbiss_mit_Wildlebensraum_Infos.gpkg')
 
-# Plotting
-
-
-
 # -- Functions -------------------------------------------------------------------------
 def bar_plot(
     dataframe,
