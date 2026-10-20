@@ -16,3 +16,9 @@ Der Plot stellt den Problemflächenanteil anhand folgender Verbissstufen dar (Ta
 ![verbiss-stufen](doc/img/verbiss-stufen.png)
 
 Im Datensatz ist ausserdem der Wert `0` vorhanden, welcher als `nicht beurteilt` interpretiert wird.
+
+Es wird ein `verbiss_summary.png` plot erstellt sowie plots mit jeweils einem einzelnen Balken für die Diskussion der Resultate der einzelnen Gebieten:
+
+![summary](doc/img/verbiss_summary.png)
+
+![summary](doc/img/verbiss_Obersee-und-Schwändital.png)
