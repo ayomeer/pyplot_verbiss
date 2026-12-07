@@ -54,13 +54,13 @@ def bar_plot(
     row_sums = data.sum(axis=1)
 
     # make sure percentages sum up to 1 again after rounding
-    column_index_mittelstark = 2 # column to shove remainder into
+    column_index_to_adjust = 2 # column to shove remainder into: 2 = 'mittelstark'
     for row_idx in np.arange(data.shape[0]):
         if row_sums[row_idx] == 0.99:
-            data[row_idx, column_index_mittelstark] += 0.01
+            data[row_idx, column_index_to_adjust] += 0.01
 
         elif row_sums[row_idx] == 1.01:
-                    data[row_idx, column_index_mittelstark] -= 0.01
+                    data[row_idx, column_index_to_adjust] -= 0.01
                 
     data_cum = data.cumsum(axis=1)
 
@@ -205,7 +205,8 @@ pivot_verbiss_alt[ALT_CATEGORY_NAMES[2]] = pivot_verbiss_normalized[0]
 # -- 5 category plots --
 # Plot Summary plot
 fig, ax = bar_plot(pivot_verbiss_normalized, figsize=(9.2, 5))
-save_path = Path(__file__).parent / 'plots' / 'verbiss_summary.png'
+fig.suptitle("Problemflächenanteile", fontsize=16)
+save_path = Path(__file__).parent / 'plots/kategorien_detailliert' / 'verbiss_summary.png'
 fig.savefig(save_path, bbox_inches='tight')
 plt.close(fig)
 
@@ -222,7 +223,7 @@ for index in pivot_verbiss_normalized.index:
     )
     ax.margins(y=0.2)
 
-    save_path = Path(__file__).parent / 'plots' / f"verbiss_{index}.png"
+    save_path = Path(__file__).parent / 'plots/kategorien_detailliert' / f"verbiss_{index}.png"
     fig.savefig(save_path, bbox_inches='tight')
     plt.close(fig)
 
@@ -232,7 +233,8 @@ for index in pivot_verbiss_normalized.index:
 # -- 3 categoriy plots --
 # Plot Summary plot
 fig, ax = bar_plot_alt(pivot_verbiss_alt, figsize=(9.2, 5))
-save_path = Path(__file__).parent / 'plots' / 'verbiss_summary_alt.png'
+fig.suptitle("Problemflächenanteile", fontsize=16)
+save_path = Path(__file__).parent / 'plots/kategorien_zusammengefasst' / 'verbiss_summary.png'
 fig.savefig(save_path, bbox_inches='tight')
 plt.close(fig)
 
@@ -249,7 +251,7 @@ for index in pivot_verbiss_alt.index:
     )
     ax.margins(y=0.2)
 
-    save_path = Path(__file__).parent / 'plots' / f"verbiss_{index}_alt.png"
+    save_path = Path(__file__).parent / 'plots/kategorien_zusammengefasst' / f"verbiss_{index}.png"
     fig.savefig(save_path, bbox_inches='tight')
     plt.close(fig)
 
